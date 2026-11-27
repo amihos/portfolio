@@ -1,105 +1,75 @@
 import Link from "next/link";
-import { projects, otherWork } from "@/content/projects";
+import { otherWork } from "@/content/projects";
 import { profile, experience, skills } from "@/content/profile";
 import { ContactForm } from "@/components/ContactForm";
-import { Tags } from "@/components/Tags";
+import { StatusBoard } from "@/components/StatusBoard";
 
 export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-5">
-      <section className="py-20 sm:py-28">
-        <p className="font-mono text-sm text-teal-700 dark:text-teal-400">{profile.title} · {profile.location}</p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-zinc-900 sm:text-6xl dark:text-white">
-          {profile.name}
+      <section id="work" className="scroll-mt-6 pt-14 pb-16 sm:pt-20">
+        <h1 className="max-w-[16ch] font-display text-5xl leading-[1.02] font-bold tracking-[-0.02em] sm:text-7xl">
+          I build web products and keep them running.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed">{profile.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="#projects" className="rounded-lg bg-teal-700 px-5 py-2.5 font-medium text-white hover:bg-teal-800">
-            See my work
-          </Link>
-          <Link
-            href="#contact"
-            className="rounded-lg border border-zinc-300 px-5 py-2.5 font-medium hover:border-teal-700 dark:border-zinc-700"
-          >
-            Get in touch
-          </Link>
-          <a href={profile.github} className="px-2 py-2.5 font-medium underline-offset-4 hover:underline">
-            GitHub ↗
-          </a>
-        </div>
-      </section>
-
-      <section id="projects" className="scroll-mt-20 py-12">
-        <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white">Projects</h2>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">Products I designed, built and run myself.</p>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
-          {projects.map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/projects/${p.slug}`}
-                className="group flex h-full flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-teal-600 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
-              >
-                <div>
-                  <p className="font-mono text-xs text-zinc-500">{p.period}</p>
-                  <h3 className="mt-1 text-xl font-semibold text-zinc-900 group-hover:text-teal-700 dark:text-white">
-                    {p.name}
-                  </h3>
-                  <p className="mt-1 text-zinc-600 dark:text-zinc-400">{p.tagline}</p>
-                </div>
-                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-teal-800 dark:text-teal-300">
-                  {p.highlights.map((h) => <li key={h}>{h}</li>)}
-                </ul>
-                <div className="mt-auto"><Tags items={p.stack} /></div>
-              </Link>
+        <p className="mt-6 max-w-[60ch] font-serif text-lg leading-[1.7] text-ink-soft">
+          I&apos;m a full-stack developer near Dublin. Everything below is something I designed, built and
+          still operate, with real people using it. Open any row for the details.
+        </p>
+        <div className="mt-12"><StatusBoard /></div>
+        <ul className="mt-8 grid gap-2 font-serif text-[0.95rem] text-ink-soft">
+          {otherWork.map((o) => (
+            <li key={o.name}>
+              Also:{" "}
+              {o.href ? (
+                <a href={o.href} className="text-link underline underline-offset-2">{o.name}</a>
+              ) : (
+                <span className="text-ink">{o.name}</span>
+              )}
+              , {o.text}
             </li>
           ))}
         </ul>
-        <div className="mt-8 grid gap-3">
-          {otherWork.map((o) => (
-            <p key={o.name} className="text-sm">
-              <span className="font-semibold">
-                {o.href ? <a href={o.href} className="underline hover:text-teal-700">{o.name}</a> : o.name}
-              </span>
-              : {o.text}
-            </p>
-          ))}
-        </div>
       </section>
 
-      <section id="about" className="grid scroll-mt-20 gap-10 py-12 md:grid-cols-[1fr_1fr]">
+      <section id="about" className="grid scroll-mt-6 gap-12 border-t border-rule py-16 md:grid-cols-[3fr_2fr]">
         <div>
-          <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white">About</h2>
-          {profile.about.map((para) => <p key={para} className="mt-4 leading-relaxed">{para}</p>)}
-          <h3 className="mt-10 font-semibold text-zinc-900 dark:text-white">Experience</h3>
-          <ol className="mt-4 grid gap-5 border-l border-zinc-300 pl-5 dark:border-zinc-700">
+          <h2 className="font-display text-3xl font-bold">About me</h2>
+          {profile.about.map((para) => (
+            <p key={para} className="mt-4 max-w-[62ch] font-serif text-[1.05rem] leading-[1.75]">{para}</p>
+          ))}
+          <h3 className="mt-12 font-display text-xl font-semibold">Work history</h3>
+          <ol className="mt-5 grid gap-6">
             {experience.map((e) => (
-              <li key={e.role}>
-                <p className="font-mono text-xs text-zinc-500">{e.period}</p>
-                <p className="font-medium">{e.role} · {e.org}</p>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">{e.text}</p>
+              <li key={e.role} className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:gap-4">
+                <span className="figures font-display text-ink-soft">{e.period}</span>
+                <div>
+                  <p className="font-display font-semibold">{e.role}, {e.org}</p>
+                  <p className="font-serif text-[0.95rem] leading-relaxed text-ink-soft">{e.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
         <div>
-          <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white">Skills</h2>
-          <dl className="mt-4 grid gap-5">
+          <h2 className="font-display text-3xl font-bold">Tools I use</h2>
+          <dl className="mt-5 grid gap-4">
             {skills.map((s) => (
-              <div key={s.group}>
-                <dt className="mb-2 text-sm font-medium">{s.group}</dt>
-                <dd><Tags items={s.items} /></dd>
+              <div key={s.group} className="border-t border-rule pt-3">
+                <dt className="font-display font-semibold">{s.group}</dt>
+                <dd className="mt-1 font-serif text-[0.95rem] leading-relaxed text-ink-soft">{s.items.join(", ")}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-20 py-12 pb-24">
-        <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white">Contact</h2>
-        <p className="mt-2 max-w-xl text-zinc-600 dark:text-zinc-400">
-          Hiring, a project idea, or just a question? Send me a message and I&apos;ll reply by email.
+      <section id="contact" className="scroll-mt-6 border-t border-rule py-16 pb-24">
+        <h2 className="font-display text-3xl font-bold">Send me a message</h2>
+        <p className="mt-3 max-w-[60ch] font-serif text-[1.05rem] leading-[1.7] text-ink-soft">
+          Hiring, a project, or a question about something here. I reply by email, usually within a day.
+          You can also find me on <Link href={profile.github} className="text-link underline underline-offset-2">GitHub</Link>.
         </p>
-        <div className="mt-6 max-w-2xl"><ContactForm /></div>
+        <div className="mt-8 max-w-2xl"><ContactForm /></div>
       </section>
     </div>
   );

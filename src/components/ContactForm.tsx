@@ -6,14 +6,14 @@ import { sendMessage, type ContactState } from "@/app/actions";
 const initial: ContactState = { status: "idle", message: "" };
 
 const field =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "w-full rounded-sm border border-rule bg-sheet px-3 py-2.5 font-serif text-ink outline-none focus:border-link focus:ring-2 focus:ring-link/20 aria-invalid:border-red-700";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState(sendMessage, initial);
 
   if (state.status === "success") {
     return (
-      <p role="status" className="rounded-lg bg-teal-50 p-4 text-teal-900 dark:bg-teal-950 dark:text-teal-100">
+      <p role="status" className="flex items-center gap-3 border-l-4 border-signal bg-sheet p-4 font-serif">
         {state.message}
       </p>
     );
@@ -28,25 +28,25 @@ export function ContactForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name" name="name" error={state.errors?.name?.[0]}>
-          <input id="name" name="name" autoComplete="name" required maxLength={100} className={field} />
+          <input id="name" name="name" aria-invalid={!!state.errors?.name} autoComplete="name" required maxLength={100} className={field} />
         </Field>
         <Field label="Email" name="email" error={state.errors?.email?.[0]}>
-          <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} className={field} />
+          <input id="email" name="email" aria-invalid={!!state.errors?.email} type="email" autoComplete="email" required maxLength={200} className={field} />
         </Field>
       </div>
       <Field label="Message" name="message" error={state.errors?.message?.[0]}>
-        <textarea id="message" name="message" rows={5} required maxLength={4000} className={field} />
+        <textarea id="message" name="message" aria-invalid={!!state.errors?.message} rows={5} required maxLength={4000} className={field} />
       </Field>
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-teal-700 px-5 py-2.5 font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+          className="rounded-sm bg-ink px-6 py-3 font-display font-semibold text-paper hover:bg-link disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send message"}
         </button>
         {state.status === "error" && (
-          <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+          <p role="alert" className="text-sm text-red-700">
             {state.message}
           </p>
         )}
@@ -68,11 +68,11 @@ function Field({
 }) {
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={name} className="text-sm font-medium">
+      <label htmlFor={name} className="font-display font-semibold">
         {label}
       </label>
       {children}
-      {error && <p className="text-sm text-red-700 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }

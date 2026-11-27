@@ -8,12 +8,18 @@ export type Project = {
   highlights: string[];
   stack: string[];
   summary: string;
+  status: "live" | "beta" | "finished";
+  statusText: string;
+  metric?: { value: string; label: string };
   details: { heading: string; points: string[] }[];
 };
 
 export const projects: Project[] = [
   {
     slug: "blue-orchid",
+    status: "live",
+    statusText: "Live since August 2026",
+    metric: { value: "44", label: "paid orders" },
     name: "Blue Orchid",
     tagline: "Online ordering platform for a Dublin restaurant",
     role: "Freelance developer",
@@ -51,6 +57,9 @@ export const projects: Project[] = [
   },
   {
     slug: "munygo",
+    status: "beta",
+    statusText: "Live beta since 2025",
+    metric: { value: "~60", label: "active users" },
     name: "MUNygo",
     tagline: "Peer-to-peer currency exchange as a Telegram Mini App",
     role: "Founder & sole developer",
@@ -88,6 +97,8 @@ export const projects: Project[] = [
   },
   {
     slug: "eaves",
+    status: "beta",
+    statusText: "Invited beta since September 2026",
     name: "Eaves",
     tagline: "AI language learning from your own conversations",
     role: "Founder & developer",
@@ -116,6 +127,9 @@ export const projects: Project[] = [
   },
   {
     slug: "goserver",
+    status: "live",
+    statusText: "Running since 2020",
+    metric: { value: "~25", label: "paying customers" },
     name: "GoServer",
     tagline: "A VPN subscription business I run end to end",
     role: "Founder",
@@ -143,6 +157,9 @@ export const projects: Project[] = [
   },
   {
     slug: "mafia",
+    status: "finished",
+    statusText: "Built 2023 to 2025",
+    metric: { value: "~250", label: "commits" },
     name: "Mafia",
     tagline: "Online multiplayer party game",
     role: "Personal project",
@@ -175,12 +192,12 @@ export const projects: Project[] = [
 export const otherWork = [
   {
     name: "jellyfin-telegram-bot",
-    text: "Open-source, multi-language notification bot in Go, with Docker, GoReleaser and golangci-lint.",
+    text: "an open-source Telegram bot in Go that sends media-server notifications in several languages.",
     href: "https://github.com/amihos/jellyfin-telegram-bot",
   },
   {
     name: "WordPress sites",
-    text: "Set up and maintain WordPress sites: Elementor, Google Analytics 4, SEO plugins and image optimisation.",
+    text: "including blueorchid.ie and a blog, with Elementor, Google Analytics 4 and SEO work.",
   },
 ];
 

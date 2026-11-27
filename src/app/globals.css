@@ -1,10 +1,20 @@
 @import "tailwindcss";
 
-@custom-variant dark (@media (prefers-color-scheme: dark));
-
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+  --font-serif: var(--font-literata);
+  --font-sans: var(--font-bricolage);
+}
+
+@theme {
+  --color-paper: #edf0f3;
+  --color-sheet: #f7f8fa;
+  --color-ink: #16213a;
+  --color-ink-soft: #4a5570;
+  --color-rule: #c5cdd8;
+  --color-link: #2847b8;
+  --color-signal: #1e8e4e;
+  --color-amber: #b7791f;
 }
 
 html {
@@ -12,9 +22,29 @@ html {
 }
 
 body {
-  @apply bg-stone-50 text-zinc-800 dark:bg-zinc-950 dark:text-zinc-200;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-teal-600;
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+.figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The one orchestrated moment: status lights switch on in turn. */
+@keyframes light-on {
+  from { opacity: 0.15; box-shadow: none; }
+  to { opacity: 1; }
+}
+.status-light {
+  animation: light-on 400ms ease-out both;
+  animation-delay: calc(250ms + var(--i, 0) * 180ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .status-light { animation: none; }
 }

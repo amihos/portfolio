@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Literata } from "next/font/google";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const literata = Literata({ variable: "--font-literata", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: { default: `${profile.name} · ${profile.title}`, template: `%s · ${profile.name}` },
+  title: { default: `${profile.name}, ${profile.title.toLowerCase()}`, template: `%s | ${profile.name}` },
   description: profile.intro,
   openGraph: {
     type: "website",
     siteName: profile.name,
-    title: `${profile.name} · ${profile.title}`,
+    title: `${profile.name}, ${profile.title.toLowerCase()}`,
     description: profile.intro,
     url: "/",
     locale: "en_IE",
@@ -24,29 +24,30 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${literata.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:rounded focus:bg-white focus:p-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:bg-sheet focus:p-2">
           Skip to content
         </a>
-        <header className="sticky top-0 z-10 border-b border-zinc-200/70 bg-stone-50/85 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/85">
-          <nav className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3 text-sm">
-            <Link href="/" className="font-semibold text-zinc-900 dark:text-white">
-              {profile.name}
-            </Link>
-            <ul className="flex gap-5">
-              <li><Link href="/#projects" className="hover:text-teal-700">Projects</Link></li>
-              <li><Link href="/#about" className="hover:text-teal-700">About</Link></li>
-              <li><Link href="/#contact" className="hover:text-teal-700">Contact</Link></li>
+        <header className="mx-auto flex w-full max-w-5xl flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-5 pt-6 pb-2">
+          <Link href="/" className="font-display text-lg font-semibold">
+            Hossein Amirkhalili
+          </Link>
+          <nav aria-label="Main">
+            <ul className="flex gap-5 text-[0.95rem]">
+              <li><Link href="/#work" className="hover:text-link">Work</Link></li>
+              <li><Link href="/#about" className="hover:text-link">About</Link></li>
+              <li><Link href="/#contact" className="hover:text-link">Contact</Link></li>
             </ul>
           </nav>
         </header>
         <main id="main" className="flex-1">{children}</main>
-        <footer className="border-t border-zinc-200 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800">
-          Built with Next.js, TypeScript, Tailwind CSS and Supabase.{" "}
-          <a href="https://github.com/amihos/portfolio" className="underline hover:text-teal-700">
-            Source on GitHub
+        <footer className="mx-auto w-full max-w-5xl border-t border-rule px-5 py-8 text-sm text-ink-soft">
+          This site is built with Next.js, TypeScript, Tailwind CSS and Supabase.{" "}
+          <a href="https://github.com/amihos/portfolio" className="text-link underline underline-offset-2">
+            Read the source on GitHub
           </a>
+          .
         </footer>
       </body>
     </html>
