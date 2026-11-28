@@ -12,8 +12,8 @@ export default function Home() {
           I build web products and keep them running.
         </h1>
         <p className="mt-6 max-w-[60ch] font-serif text-lg leading-[1.7] text-ink-soft">
-          I&apos;m a full-stack developer near Dublin. Everything below is something I designed, built and
-          still operate, with real people using it. Open any row for the details.
+          I&apos;m a full-stack developer near Dublin. Everything below is something I designed and built,
+          and most of it I still operate, with real people using it. Open any row for the details.
         </p>
         <div className="mt-12"><StatusBoard /></div>
         <ul className="mt-8 grid gap-2 font-serif text-[0.95rem] text-ink-soft">

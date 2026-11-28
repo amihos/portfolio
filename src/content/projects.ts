@@ -126,6 +126,48 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "sandcastle",
+    status: "live",
+    statusText: "In use since May 2026",
+    metric: { value: "~200", label: "branches merged" },
+    name: "Sandcastle",
+    tagline: "A team of AI agents that turns GitHub issues into merged code",
+    role: "Designed & built",
+    period: "May 2026 – present",
+    highlights: ["~200 branches merged", "5 agent roles", "4 agents in parallel"],
+    stack: ["TypeScript", "Node.js", "Docker", "GitHub API", "Zod", "Claude", "Codex"],
+    summary:
+      "An unattended pipeline of AI agents that plans, writes, reviews and merges code from GitHub issues. About 200 issue branches were merged into MUNygo through it between May and July 2026.",
+    details: [
+      {
+        heading: "How it works",
+        points: [
+          "A planner agent reads the open issues, builds a dependency graph and picks the ones that are ready.",
+          "Implementer agents work on up to four issues at once, each in its own Docker sandbox and git branch.",
+          "A reviewer agent inspects every change and returns structured JSON findings. It never edits code.",
+          "Fix-and-review loops run until no critical or high findings remain, then a merger agent lands the branch.",
+        ],
+      },
+      {
+        heading: "Keeping agents reliable",
+        points: [
+          "Cheap models do the first passes, and the pipeline escalates to stronger models only when a fix keeps failing.",
+          "Issues are closed by code, not by an agent, and only after git confirms the branch actually landed.",
+          "Stuck tasks are parked with a GitHub comment for a human, and Claude or Codex advisors are consulted.",
+          "Medium and low findings don't block a merge. They are filed automatically as follow-up issues.",
+        ],
+      },
+      {
+        heading: "How it's built",
+        points: [
+          "About 4,800 lines of TypeScript on top of the open-source @ai-hero/sandcastle library.",
+          "A shared engine used across projects, with project-specific prompts and Docker images.",
+          "Retries for transient failures, a run journal and a live terminal dashboard.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "goserver",
     status: "live",
     statusText: "Running since 2020",
@@ -151,6 +193,46 @@ export const projects: Project[] = [
         points: [
           "19 production Linux servers across Oracle, AWS, Azure and DigitalOcean.",
           "I handle customer support, incident response and capacity planning myself.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "toys-in-tales",
+    status: "finished",
+    statusText: "MVP built in 2025, not launched",
+    metric: { value: "~130", label: "commits" },
+    name: "Toys In Tales",
+    tagline: "AI storybooks where a child's own toy is the hero",
+    role: "Founder & sole developer",
+    period: "Oct – Nov 2025",
+    highlights: ["AI story generation", "Print-on-demand", "GDPR & WCAG 2.1 AA"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "HTMX", "Gemini API", "Stripe"],
+    summary:
+      "A startup idea for personalised children's storybooks. Parents describe a favourite toy, and the service writes an age-appropriate story about it and prints it as a book.",
+    details: [
+      {
+        heading: "The pipeline",
+        points: [
+          "Celery background jobs run each order: story, then illustrations, then PDF, then a print order through the Lulu API.",
+          "Gemini writes the story as JSON, which is checked for the right structure and page count before it is saved.",
+          "Jobs retry with exponential backoff, report progress to the customer and roll back on failure.",
+          "Illustration generation was still a placeholder when I stopped work on the MVP.",
+        ],
+      },
+      {
+        heading: "The product",
+        points: [
+          "FastAPI backend on PostgreSQL and Redis, with HTMX, Jinja and Tailwind on the frontend.",
+          "Guest ordering by email or a full account, and Stripe payments.",
+          "GDPR data export and deletion, automatic data-retention clean-up and WCAG 2.1 AA accessibility. Tested with pytest.",
+        ],
+      },
+      {
+        heading: "Testing the idea",
+        points: [
+          "An earlier prototype added QR codes to printed books so children could play the story as audio, in Persian or English.",
+          "Tested the concept with a young child before building the MVP.",
         ],
       },
     ],
