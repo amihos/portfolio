@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { StatusLight } from "@/components/StatusLight";
+import { writeups } from "@/content/writeups";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -19,6 +20,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
+  const notes = writeups.filter((w) => w.project.slug === p.slug);
 
   return (
     <article className="mx-auto max-w-5xl px-5 pt-10 pb-24">
@@ -67,6 +69,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           ))}
         </div>
         <aside className="grid content-start gap-6 font-display">
+          {notes.length > 0 && (
+            <div>
+              <h2 className="font-semibold">Case study</h2>
+              {notes.map((n) => (
+                <Link key={n.slug} href={`/notes/${n.slug}`} className="block font-serif text-link underline underline-offset-2">{n.title}</Link>
+              ))}
+            </div>
+          )}
           <div>
             <h2 className="font-semibold">My role</h2>
             <p className="font-serif text-ink-soft">{p.role}, {p.period.replace("–", "to")}</p>
