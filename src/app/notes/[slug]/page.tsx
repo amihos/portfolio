@@ -68,6 +68,14 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
         <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.02em] sm:text-5xl">{w.title}</h1>
         <p className="mt-4 font-serif text-xl leading-snug text-ink-soft">{w.dek}</p>
       </header>
+      {w.video && (
+        <figure className="mt-10">
+          <video controls preload="metadata" playsInline poster={w.video.poster} className="w-full rounded border border-rule">
+            <source src={w.video.src} type="video/mp4" />
+          </video>
+          <figcaption className="mt-2 text-sm text-ink-soft">{w.video.caption}</figcaption>
+        </figure>
+      )}
       {w.sections.map((s, i) => (
         <section key={s.heading ?? i} className="mt-10">
           {s.heading && <h2 className="font-display text-2xl font-bold">{s.heading}</h2>}

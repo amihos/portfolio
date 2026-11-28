@@ -11,6 +11,7 @@ export type Writeup = {
   project: { name: string; slug: string };
   stack: string;
   link?: { label: string; href: string };
+  video?: { src: string; poster: string; caption: string };
   sections: { heading?: string; blocks: Block[] }[];
 };
 
@@ -136,6 +137,11 @@ ALTER TABLE "point_transactions"
     project: { name: "Blue Orchid", slug: "blue-orchid" },
     stack: "React 19 · TypeScript · PocketBase · Stripe",
     link: { label: "order.blueorchid.ie", href: "https://order.blueorchid.ie" },
+    video: {
+      src: "/media/blue-orchid-demo.mp4",
+      poster: "/media/blue-orchid-demo.jpg",
+      caption: "A 75-second walkthrough of the customer app, kitchen display and admin dashboard, recorded with demo data.",
+    },
     sections: [
       {
         blocks: [
